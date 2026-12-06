@@ -32,3 +32,12 @@ class Solution {
         }
         return result;
     }
+    private void dfs(int u) {
+        Deque<Integer> neighbors = adj.get(u);
+        while (neighbors != null && !neighbors.isEmpty()) {
+            int v = neighbors.removeFirst();
+            dfs(v);
+            reversedEdges.add(new int[]{u, v});
+        }
+    }
+}
