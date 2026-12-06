@@ -23,3 +23,12 @@ class Solution {
             }
         }
 
+        dfs(start);
+
+        int n = reversedEdges.size();
+        int[][] result = new int[n][2];
+        for (int i = 0; i < n; i++) {
+            result[i] = reversedEdges.get(n - 1 - i);
+        }
+        return result;
+    }
