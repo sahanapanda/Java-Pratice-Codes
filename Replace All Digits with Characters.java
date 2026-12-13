@@ -4,3 +4,10 @@ class Solution {
                 for (int i = 1; i < chars.length; i += 2) {
             chars[i] = shift(chars[i - 1], chars[i] - '0');
         }
+                return new String(chars);
+    }
+
+    private char shift(char c, int x) {
+        return (char) (c + x);
+    }
+}
