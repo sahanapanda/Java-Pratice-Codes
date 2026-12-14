@@ -15,4 +15,17 @@ class Solution {
                     dp[r][c] = 1 + Math.min(dp[r + 1][c - 1], 
                                    Math.min(dp[r + 1][c], dp[r + 1][c + 1]));
                     totalPyramids += dp[r][c] - 1;
+                }
+            }
+        }
+
+        // 2. Count inverse pyramids (top-down DP)
+        for (int i = 0; i < m; i++) {
+            dp[i] = grid[i].clone();
+        }
+
+        for (int r = 1; r < m; r++) {
+            for (int c = 1; c < n - 1; c++) {
+                if (dp[r][c] == 1) {
+                    dp[r][c] = 1 + Math.min(dp[r - 1][c - 1], 
 
